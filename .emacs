@@ -560,6 +560,10 @@ e.g. `HelloWorldString'."
         (let* ((process-connection-type nil)   ; a pipe, not a pty
                (proc (apply #'start-process "clipboard" nil command)))
           (set-process-query-on-exit-flag proc nil)
+          ;; clip.exe decodes its input in the Windows OEM code page unless it
+          ;; is UTF-16.
+          (when (equal (car command) "clip.exe")
+            (set-process-coding-system proc nil 'utf-16le))
           (process-send-string proc text)
           (process-send-eof proc))))))
 

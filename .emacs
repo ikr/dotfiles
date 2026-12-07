@@ -362,7 +362,7 @@ each hit is navigable (RET / n / p) like any grep result."
   :init
   ;; Must be set before lsp-mode loads: it is baked into lsp-mode-map.
   (setq lsp-keymap-prefix "C-c '")
-  :hook (((c++-mode rust-mode scala-mode) . lsp-deferred)
+  :hook (((c++-mode rust-mode scala-mode solidity-mode) . lsp-deferred)
          (lsp-completion-mode . my/lsp-completion-setup)
          (lsp-mode . lsp-enable-which-key-integration))
   :custom
@@ -462,6 +462,9 @@ each hit is navigable (RET / n / p) like any grep result."
   :defer t
   :custom (lsp-metals-multi-root nil))
 (use-package kotlin-mode :defer t)
+;; Contracts and Foundry tests (.t.sol) alike. lsp-mode's bundled client runs
+;; nomicfoundation-solidity-language-server, an npm global, found on the PATH.
+(use-package solidity-mode :defer t)
 
 ;; Misc editing commands -------------------------------------------------------
 

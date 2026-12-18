@@ -393,6 +393,13 @@ each hit is navigable (RET / n / p) like any grep result."
                                         (1+ line)
                                         character))))
 
+;; The Solidity server announces every indexed file with custom/file-indexed, which
+;; lsp-mode's bundled client does not handle: one "Unknown notification" warning per
+;; file. Ignore it, as the client already does for custom/validation-job-status.
+(with-eval-after-load 'lsp-solidity
+  (puthash "custom/file-indexed" #'ignore
+           (lsp--client-notification-handlers (gethash 'solidity lsp-clients))))
+
 (use-package lsp-ui
   :bind ("C-c d" . lsp-ui-doc-toggle))
 
